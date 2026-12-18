@@ -40,7 +40,7 @@
    - After a natural chat gap (or whenever you click **Trigger Next Ambush Now ⚡**), a player's name flashes: `QUESTION FOR [NAME] — 3… 2… 1…`.
    - Their phone lights up with the question & 15-second clock! They type their answer and hit **LOCK IN ANSWER** → instant smart auto-verification (handles typos & variants!).
    - **Backup:** If anyone stays off their phone or shouts an answer aloud, type it into the **blind backup box** at the bottom of your screen. Use **Wait — Count It! ✓** on any close call.
-   - **Outcomes:** Luxury miss → **POOF!** transforms into a floating 3D **\$5 Chick-fil-A Gift Card**. Coloring Book win → **Cinderella Glow-Up!** transforms into a 3D **Forest Green Porsche 911 Turbo S + Unlimited Starbucks**!
+   - **Outcomes:** Blended questions give each player 1 fresh Universal Quick-Logic puzzle (math excluded for Caroline) + 1 personalized topic (**Pride & Prejudice** for you, **Pride & Prejudice + Gen Z** for Caroline, **Harry Potter Books + Lord of the Rings Books + Pride & Prejudice** for Ashley, **Human Anatomy/Biology + Harry Potter Books** for Megan). Luxury miss → **POOF!** transforms into a floating 3D **\$5 Chick-fil-A Gift Card**. Coloring Book win → **Cinderella Glow-Up!** transforms into a 3D **Forest Green Porsche 911 Turbo S + Unlimited Starbucks**!
 3. **Round 2 Major Twist — Danish Maritime Customs (Collective Stakes!):**
    - All luxury loot is impounded and swapped for **Tier 1: Actually Nice** gifts (Espresso Machine, Cashmere Throw, Studio Headphones, Hygge Spa Set).
    - Each player gets one final 15-second question:
