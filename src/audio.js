@@ -5,12 +5,9 @@
 import { sound as baseSound, volume as setBaseVolume, ambient as setBaseAmbient, silence as baseSilence } from './models/sound.js';
 
 const TRACKS = [
-  './assets/music/0.m4a',
-  './assets/music/1.m4a',
-  './assets/music/2.m4a',
-  './assets/music/3.m4a',
-  './assets/music/4.m4a',
-  './assets/music/5.m4a',
+  { src: './assets/music/0.m4a?v=safri', name: 'Nyhavn Bongo' },
+  { src: './assets/music/1.m4a?v=safri', name: 'Julefærge Pulse' },
+  { src: './assets/music/2.m4a?v=safri', name: 'Midnight Bongo' },
 ];
 
 let fxCtx = null;
@@ -119,11 +116,11 @@ function ensureMusicEl() {
   if (!musicEl) {
     musicEl = new Audio();
     musicEl.preload = 'auto';
-    musicEl.volume = 0.22;
+    musicEl.volume = 0.30;
     musicEl.addEventListener('ended', () => {
       if (!musicOn) return;
       trackIdx = (trackIdx + 1) % TRACKS.length;
-      musicEl.src = TRACKS[trackIdx];
+      musicEl.src = TRACKS[trackIdx].src;
       musicEl.play().catch(() => {});
     });
   }
@@ -137,10 +134,26 @@ export function setMusicEnabled(enabled) {
     el.pause();
     return musicOn;
   }
-  if (!el.src) el.src = TRACKS[trackIdx];
-  el.volume = ducked ? 0.07 : 0.22;
+  if (!el.src) el.src = TRACKS[trackIdx].src;
+  el.volume = ducked ? 0.07 : 0.30;
   el.play().catch(() => {});
   return musicOn;
+}
+
+export function nextTrack() {
+  const el = ensureMusicEl();
+  trackIdx = (trackIdx + 1) % TRACKS.length;
+  el.src = TRACKS[trackIdx].src;
+  musicOn = true;
+  if (!muted) {
+    el.volume = ducked ? 0.07 : 0.30;
+    el.play().catch(() => {});
+  }
+  return TRACKS[trackIdx].name;
+}
+
+export function currentTrackName() {
+  return TRACKS[trackIdx].name;
 }
 
 export function isMusicEnabled() {
@@ -150,7 +163,7 @@ export function isMusicEnabled() {
 export function duckMusic(isDucked) {
   ducked = !!isDucked;
   if (musicEl && musicOn && !muted) {
-    musicEl.volume = ducked ? 0.06 : 0.22;
+    musicEl.volume = ducked ? 0.07 : 0.30;
   }
 }
 

@@ -9,7 +9,7 @@ import { RoomSync, generateRoomCredentials, buildJoinUrl } from './sync.js';
 import { initBackdrop, setBackdrop } from './snow.js';
 import { show3D, hide3D } from './models/stage3d.js';
 import { renderChestScene } from './chest.js';
-import { playSfx, setAmbientBed, setMusicEnabled, isMusicEnabled, duckMusic, setMuted, isMuted } from './audio.js';
+import { playSfx, setAmbientBed, setMusicEnabled, isMusicEnabled, nextTrack, currentTrackName, duckMusic, setMuted, isMuted } from './audio.js';
 import { downloadPostcard } from './postcard.js';
 
 const CHAPTERS = [
@@ -273,7 +273,8 @@ export function bootHost() {
           <span class="live-dot"></span>
           <span id="joinPillText">📱 Phones: 0/4</span>
         </button>
-        <button id="musicBtn" class="top-pill" type="button">♪ Music: Off</button>
+        <button id="musicBtn" class="top-pill" type="button">🥁 Music: Off</button>
+        <button id="nextTrackBtn" class="top-pill" type="button" title="Next Safri-Hygge Track">⏭</button>
         <button id="muteBtn" class="top-pill" type="button">🔊 Sound</button>
         <button id="prepBtn" class="top-pill" type="button" title="Host Settings">⚙ Prep</button>
         <button id="fullBtn" class="top-pill" type="button" title="Fullscreen">⛶</button>
@@ -316,8 +317,13 @@ export function bootHost() {
   };
   document.getElementById('musicBtn').onclick = () => {
     const next = setMusicEnabled(!isMusicEnabled());
-    document.getElementById('musicBtn').textContent = next ? '♪ Music: On' : '♪ Music: Off';
+    document.getElementById('musicBtn').textContent = next ? `🥁 ${currentTrackName()}` : '🥁 Music: Off';
     document.getElementById('musicBtn').classList.toggle('active', next);
+  };
+  document.getElementById('nextTrackBtn').onclick = () => {
+    const name = nextTrack();
+    document.getElementById('musicBtn').textContent = `🥁 ${name}`;
+    document.getElementById('musicBtn').classList.add('active');
   };
   document.getElementById('muteBtn').onclick = () => {
     const m = setMuted(!isMuted());
@@ -609,7 +615,7 @@ export function bootHost() {
     state.started = true;
     topBar.classList.remove('hidden');
     setMusicEnabled(true);
-    document.getElementById('musicBtn').textContent = '♪ Music: On';
+    document.getElementById('musicBtn').textContent = `🥁 ${currentTrackName()}`;
     document.getElementById('musicBtn').classList.add('active');
     updateTopSyncPill();
     goChapter('nyhavn');
