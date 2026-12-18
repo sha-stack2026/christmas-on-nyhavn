@@ -1,8 +1,12 @@
 /**
- * Blended Question Bank (Universal LSAT-lite Quick-Logic + Tailored Harry Potter)
- * - Mostly crisp, fair 15-second universal logic, deduction, patterns & quick-wit puzzles.
- * - Harry Potter mixed in: fun/classic for Megan & Ashley; EXTRA-EXTRA-EASY for Caroline & Susanne.
- * - Every answer is 1-2 words or a single number, verified with smart fuzzy matching.
+ * Blended Question Bank (Fresh Universal Quick-Logic + Personalized Topics)
+ * - Universal Quick-Logic: fresh 15-second deduction, wordplay, spatial & quick-math puzzles
+ *   (math questions are automatically excluded for Caroline).
+ * - Personalized Pools:
+ *     - Susanne: Pride & Prejudice
+ *     - Caroline: Pride & Prejudice · Gen Z
+ *     - Ashley: Literary Harry Potter · Lord of the Rings (books) · Pride & Prejudice
+ *     - Megan: Human Anatomy & Biology · Literary Harry Potter
  */
 
 export const PLAYERS = ['Ashley', 'Megan', 'Caroline', 'Susanne'];
@@ -10,266 +14,352 @@ export const PLAYERS = ['Ashley', 'Megan', 'Caroline', 'Susanne'];
 export const UNIVERSAL_LOGIC = [
   {
     id: 'u1',
-    category: 'Quick Logic',
-    prompt: 'You overtake the runner in 2nd place right before the finish line. What place are you in now?',
-    displayAnswer: '2nd',
-    accepted: ['2nd', 'second', '2', '2nd place', 'second place'],
-  },
-  {
-    id: 'u2',
-    category: 'Quick Logic',
-    prompt: 'Anna is taller than Bella. Claire is shorter than Bella. Who is the shortest?',
-    displayAnswer: 'Claire',
-    accepted: ['claire'],
-  },
-  {
-    id: 'u3',
-    category: 'Quick Logic',
-    prompt: 'If the day after tomorrow is Sunday, what day is today?',
-    displayAnswer: 'Friday',
-    accepted: ['friday', 'fri'],
-  },
-  {
-    id: 'u4',
-    category: 'Quick Logic',
-    prompt: 'A watch and its box cost $110 total. The watch costs $100 more than the box. How much is the box?',
-    displayAnswer: '$5',
-    accepted: ['5', '$5', 'five', '5 dollars', 'five dollars', '5.00', '$5.00'],
-  },
-  {
-    id: 'u5',
-    category: 'Quick Logic',
-    prompt: 'Three cabin lights are OFF. You flip switch 1, then switch 2, then switch 1 again. How many lights are ON?',
-    displayAnswer: '1',
-    accepted: ['1', 'one', '1 light', 'one light'],
-  },
-  {
-    id: 'u6',
-    category: 'Quick Logic',
-    prompt: 'If 3 elves wrap 3 gifts in 3 minutes, how many minutes does it take 1 elf to wrap 1 gift?',
-    displayAnswer: '3',
-    accepted: ['3', 'three', '3 minutes', 'three minutes', '3 min'],
-  },
-  {
-    id: 'u7',
     category: 'Deduction',
-    prompt: 'Every red parcel is heavy. Parcel B is light. Can Parcel B be red? (Yes or No)',
+    isMath: false,
+    prompt: 'Every oak tree is tall. This tree is short. Can this tree be an oak? (Yes or No)',
     displayAnswer: 'No',
     accepted: ['no', 'nope', 'false', 'never'],
   },
   {
-    id: 'u8',
+    id: 'u2',
     category: 'Quick Logic',
-    prompt: 'A ferry departs Nyhavn at 11:45 and the crossing takes 35 minutes. What time does it dock?',
-    displayAnswer: '12:20',
-    accepted: ['12:20', '1220', '12:20 pm', '12:20pm', '12 20'],
+    isMath: false,
+    prompt: 'Maya is older than Noah. Noah is older than Zoe. Who is the youngest?',
+    displayAnswer: 'Zoe',
+    accepted: ['zoe', 'zoey'],
   },
   {
-    id: 'u9',
+    id: 'u3',
     category: 'Quick Logic',
-    prompt: 'Megan has twice as many cookies as Caroline. Together they have 12. How many does Megan have?',
-    displayAnswer: '8',
-    accepted: ['8', 'eight', '8 cookies'],
+    isMath: false,
+    prompt: 'If yesterday was Thursday, what day will tomorrow be?',
+    displayAnswer: 'Saturday',
+    accepted: ['saturday', 'sat'],
   },
   {
-    id: 'u10',
-    category: 'Deduction',
-    prompt: 'Four chairs in a row: A is left of B, C is right of B, and D sits between B and C. Who is 3rd from the left?',
-    displayAnswer: 'D',
-    accepted: ['d', 'chair d', 'person d'],
-  },
-  {
-    id: 'u11',
+    id: 'u4',
     category: 'Word Logic',
-    prompt: 'Reverse the letters of the word FLOW. What four-letter animal do you get?',
-    displayAnswer: 'WOLF',
-    accepted: ['wolf'],
+    isMath: false,
+    prompt: 'Reverse the letters of the word STAR. What four-letter animals do you get?',
+    displayAnswer: 'RATS',
+    accepted: ['rats'],
   },
   {
-    id: 'u12',
-    category: 'Quick Logic',
-    prompt: 'Every box holds 2 mittens. You have 5 boxes, and 3 mittens are missing. How many mittens are left?',
-    displayAnswer: '7',
-    accepted: ['7', 'seven', '7 mittens'],
-  },
-  {
-    id: 'u13',
+    id: 'u5',
     category: 'Deduction',
-    prompt: 'No penguins can fly. Every bird on Deck C is a penguin. How many birds on Deck C can fly?',
-    displayAnswer: '0',
-    accepted: ['0', 'zero', 'none', 'no', '0 birds'],
-  },
-  {
-    id: 'u14',
-    category: 'Word Logic',
-    prompt: 'What 3-letter word sounds like "two" and means "also"?',
-    displayAnswer: 'too',
-    accepted: ['too'],
-  },
-  {
-    id: 'u15',
-    category: 'Quick Logic',
-    prompt: 'Four lattes cost $6 each. You pay with a $50 bill. How much change do you get back?',
-    displayAnswer: '$26',
-    accepted: ['26', '$26', 'twenty six', 'twenty-six', '26 dollars'],
-  },
-  {
-    id: 'u16',
-    category: 'Pattern',
-    prompt: 'What number comes next in this pattern: 2, 6, 12, 20, 30, ___ ?',
-    displayAnswer: '42',
-    accepted: ['42', 'forty two', 'forty-two'],
-  },
-  {
-    id: 'u17',
-    category: 'Quick Logic',
-    prompt: 'You keep one quarter of a box of 24 Danish chocolates. How many chocolates are yours?',
-    displayAnswer: '6',
-    accepted: ['6', 'six', '6 chocolates'],
-  },
-  {
-    id: 'u18',
-    category: 'Deduction',
-    prompt: 'If some scarves are wool, and all wool is warm, must all scarves be warm? (Yes or No)',
+    isMath: false,
+    prompt: 'All jazz records on this shelf are blue. You grab a red record. Is it from this shelf? (Yes or No)',
     displayAnswer: 'No',
     accepted: ['no', 'nope', 'false'],
   },
   {
+    id: 'u6',
+    category: 'Deduction',
+    isMath: false,
+    prompt: 'Four boats moor left to right: Red is left of Gold, Blue is right of Gold, and Green sits between Red and Gold. Which boat is 2nd from the left?',
+    displayAnswer: 'Green',
+    accepted: ['green', 'green boat'],
+  },
+  {
+    id: 'u7',
+    category: 'Word Logic',
+    isMath: false,
+    prompt: 'Rearrange the letters of "LISTEN" to spell a six-letter word meaning completely quiet.',
+    displayAnswer: 'SILENT',
+    accepted: ['silent'],
+  },
+  {
+    id: 'u8',
+    category: 'Deduction',
+    isMath: false,
+    prompt: 'No reptiles have feathers. Every pet in Cabin 2 is a reptile. How many pets in Cabin 2 have feathers?',
+    displayAnswer: '0',
+    accepted: ['0', 'zero', 'none', 'no', '0 pets'],
+  },
+  {
+    id: 'u9',
+    category: 'Word Logic',
+    isMath: false,
+    prompt: 'What 5-letter word sounds like "knight" and means the dark hours after sunset?',
+    displayAnswer: 'night',
+    accepted: ['night'],
+  },
+  {
+    id: 'u10',
+    category: 'Quick Logic',
+    isMath: false,
+    prompt: 'You face South, turn 90° clockwise, then turn 180° around. Which compass direction are you facing?',
+    displayAnswer: 'East',
+    accepted: ['east', 'e'],
+  },
+  {
+    id: 'u11',
+    category: 'Deduction',
+    isMath: false,
+    prompt: 'If some muffins are blueberry and all blueberries are fruit, must every muffin contain fruit? (Yes or No)',
+    displayAnswer: 'No',
+    accepted: ['no', 'nope', 'false'],
+  },
+  {
+    id: 'u12',
+    category: 'Deduction',
+    isMath: false,
+    prompt: 'Three keys hang in a row: Brass is right of Silver, and Copper is left of Silver. Which key is in the middle?',
+    displayAnswer: 'Silver',
+    accepted: ['silver', 'silver key'],
+  },
+  {
+    id: 'u13',
+    category: 'Pattern',
+    isMath: false,
+    prompt: 'What letter comes next in this pattern: A, C, E, G, I, ___ ?',
+    displayAnswer: 'K',
+    accepted: ['k', 'letter k'],
+  },
+  {
+    id: 'u14',
+    category: 'Word Logic',
+    isMath: false,
+    prompt: 'Reverse the letters of "STOPS". What five-letter word for dots or locations do you get?',
+    displayAnswer: 'SPOTS',
+    accepted: ['spots'],
+  },
+  {
+    id: 'u15',
+    category: 'Quick Logic',
+    isMath: false,
+    prompt: 'You overtake the runner in 3rd place right before the finish line. What place are you in now?',
+    displayAnswer: '3rd',
+    accepted: ['3rd', 'third', '3', '3rd place', 'third place'],
+  },
+  {
+    id: 'u16',
+    category: 'Quick Logic',
+    isMath: false,
+    prompt: 'Two lanterns are ON and one is OFF. You flip all three switches once. How many lanterns are now ON?',
+    displayAnswer: '1',
+    accepted: ['1', 'one', '1 lantern', 'one lantern'],
+  },
+  {
+    id: 'u17',
+    category: 'Quick Logic',
+    isMath: true,
+    prompt: 'A scarf and hat cost $60 total. The scarf costs $40 more than the hat. How much is the hat?',
+    displayAnswer: '$10',
+    accepted: ['10', '$10', 'ten', '10 dollars', 'ten dollars', '10.00', '$10.00'],
+  },
+  {
+    id: 'u18',
+    category: 'Quick Logic',
+    isMath: true,
+    prompt: 'A harbor boat leaves Nyhavn at 2:35 and docks 45 minutes later. What time does it arrive?',
+    displayAnswer: '3:20',
+    accepted: ['3:20', '320', '3:20 pm', '3:20pm', '3 20'],
+  },
+  {
     id: 'u19',
     category: 'Quick Logic',
-    prompt: 'Three decks have 8 cabins each. Five cabins are empty. How many cabins are occupied?',
-    displayAnswer: '19',
-    accepted: ['19', 'nineteen', '19 cabins'],
+    isMath: true,
+    prompt: 'Five elves build 5 toys in 5 minutes. How many minutes does 1 elf need to build 1 toy?',
+    displayAnswer: '5',
+    accepted: ['5', 'five', '5 minutes', 'five minutes', '5 min'],
   },
   {
     id: 'u20',
     category: 'Quick Logic',
-    prompt: 'If you are facing North and turn 90° clockwise, then 180° around, which compass direction are you facing?',
-    displayAnswer: 'West',
-    accepted: ['west', 'w'],
+    isMath: true,
+    prompt: 'Liam has three times as many snowballs as Ava. Together they have 16. How many does Ava have?',
+    displayAnswer: '4',
+    accepted: ['4', 'four', '4 snowballs'],
   },
   {
     id: 'u21',
-    category: 'Word Logic',
-    prompt: 'Rearrange the letters of "HEART" to spell the planet we live on.',
-    displayAnswer: 'Earth',
-    accepted: ['earth'],
+    category: 'Quick Logic',
+    isMath: true,
+    prompt: 'Six mugs of cocoa cost $5 each. You pay with a $40 bill. How much change do you get back?',
+    displayAnswer: '$10',
+    accepted: ['10', '$10', 'ten', '10 dollars', 'ten dollars'],
   },
   {
     id: 'u22',
-    category: 'Quick Logic',
-    prompt: 'A candle burns 1 inch every 2 hours. After 6 hours, how many inches shorter is it?',
-    displayAnswer: '3',
-    accepted: ['3', 'three', '3 inches', '3 in'],
+    category: 'Pattern',
+    isMath: true,
+    prompt: 'What number comes next in this pattern: 3, 6, 12, 24, ___ ?',
+    displayAnswer: '48',
+    accepted: ['48', 'forty eight', 'forty-eight'],
   },
   {
     id: 'u23',
-    category: 'Deduction',
-    prompt: 'Sam finished ahead of Lea. Kai finished behind Lea. Who finished first?',
-    displayAnswer: 'Sam',
-    accepted: ['sam'],
+    category: 'Quick Logic',
+    isMath: true,
+    prompt: 'You eat one third of a tray of 18 cinnamon rolls. How many cinnamon rolls are left on the tray?',
+    displayAnswer: '12',
+    accepted: ['12', 'twelve', '12 rolls', '12 cinnamon rolls'],
   },
   {
     id: 'u24',
     category: 'Quick Logic',
-    prompt: 'How many months in a calendar year have at least 28 days?',
-    displayAnswer: '12',
-    accepted: ['12', 'twelve', 'all', 'all 12', 'every month', 'all of them'],
+    isMath: true,
+    prompt: 'A snowy harbor lane has 4 brass lampposts on each side. How many lampposts are on the lane in total?',
+    displayAnswer: '8',
+    accepted: ['8', 'eight', '8 lampposts'],
   },
 ];
 
-// Fun/classic HP for Megan & Ashley; EXTRA-EXTRA-EASY HP for Caroline & Susanne
-export const HP_QUESTIONS = {
+export const PERSONAL_QUESTIONS = {
+  Susanne: [
+    {
+      id: 'ps-1',
+      category: 'Pride & Prejudice',
+      prompt: 'In Pride and Prejudice, what is the name of Mr. Darcy’s grand Derbyshire estate?',
+      displayAnswer: 'Pemberley',
+      accepted: ['pemberley', 'pemberly', 'pemberley estate'],
+    },
+    {
+      id: 'ps-2',
+      category: 'Pride & Prejudice',
+      prompt: 'How many Bennet sisters are there in Pride and Prejudice?',
+      displayAnswer: '5',
+      accepted: ['5', 'five', '5 sisters', 'five sisters'],
+    },
+    {
+      id: 'ps-3',
+      category: 'Pride & Prejudice',
+      prompt: 'What is Elizabeth Bennet’s affectionate family nickname in the novel?',
+      displayAnswer: 'Lizzy',
+      accepted: ['lizzy', 'lizzie', 'eliza'],
+    },
+    {
+      id: 'ps-4',
+      category: 'Pride & Prejudice',
+      prompt: 'Which wealthy young bachelor rents Netherfield Park at the start of Pride and Prejudice?',
+      displayAnswer: 'Mr. Bingley',
+      accepted: ['bingley', 'mr bingley', 'charles bingley', 'charles'],
+    },
+  ],
+  Caroline: [
+    {
+      id: 'pc-1',
+      category: 'Pride & Prejudice',
+      prompt: 'Who is the eldest Bennet sister, who falls in love with Mr. Bingley?',
+      displayAnswer: 'Jane',
+      accepted: ['jane', 'jane bennet'],
+    },
+    {
+      id: 'pc-2',
+      category: 'Pride & Prejudice',
+      prompt: 'Which pompous clergyman cousin proposes to Elizabeth Bennet before marrying Charlotte Lucas?',
+      displayAnswer: 'Mr. Collins',
+      accepted: ['collins', 'mr collins', 'william collins'],
+    },
+    {
+      id: 'pc-3',
+      category: 'Gen Z',
+      prompt: 'Two coffees on her Story, his sleeve in frame, no face and no tag. What kind of relationship reveal is this?',
+      displayAnswer: 'Soft launch',
+      accepted: ['soft launch', 'softlaunch', 'a soft launch'],
+    },
+    {
+      id: 'pc-4',
+      category: 'Gen Z',
+      prompt: '“He watched my Story, so we’re basically engaged.” Which six-letter Gen Z slang word starts with D?',
+      displayAnswer: 'Delulu',
+      accepted: ['delulu'],
+    },
+    {
+      id: 'pc-5',
+      category: 'Gen Z',
+      prompt: 'You clip the start of someone’s TikTok and add your own reaction right after it. Which TikTok feature is that?',
+      displayAnswer: 'Stitch',
+      accepted: ['stitch', 'a stitch', 'stitching'],
+    },
+  ],
+  Ashley: [
+    {
+      id: 'pa-1',
+      category: 'Harry Potter Books',
+      prompt: 'At the Quidditch World Cup, Ireland brought leprechauns. What magical creatures did Bulgaria bring?',
+      displayAnswer: 'Veela',
+      accepted: ['veela', 'veelas'],
+    },
+    {
+      id: 'pa-2',
+      category: 'Harry Potter Books',
+      prompt: 'In Order of the Phoenix, what harmless plant was the Devil’s Snare at St. Mungo’s mistaken for?',
+      displayAnswer: 'Flitterbloom',
+      accepted: ['flitterbloom', 'a flitterbloom'],
+    },
+    {
+      id: 'pa-3',
+      category: 'Lord of the Rings',
+      prompt: 'What Elvish word for “friend” opens the Doors of Durin outside Moria?',
+      displayAnswer: 'Mellon',
+      accepted: ['mellon', 'melon'],
+    },
+    {
+      id: 'pa-4',
+      category: 'Lord of the Rings',
+      prompt: 'In The Fellowship of the Ring book, who rescues the hobbits from Old Man Willow in the Old Forest?',
+      displayAnswer: 'Tom Bombadil',
+      accepted: ['tom bombadil', 'bombadil'],
+    },
+    {
+      id: 'pa-5',
+      category: 'Lord of the Rings',
+      prompt: 'What is the name of the elven waybread that sustains Frodo and Sam on their quest?',
+      displayAnswer: 'Lembas',
+      accepted: ['lembas', 'lembas bread'],
+    },
+    {
+      id: 'pa-6',
+      category: 'Pride & Prejudice',
+      prompt: 'Which charming but deceitful militia officer elopes with Lydia Bennet in Pride and Prejudice?',
+      displayAnswer: 'Mr. Wickham',
+      accepted: ['wickham', 'mr wickham', 'george wickham'],
+    },
+  ],
   Megan: [
     {
-      id: 'hp-m1',
-      category: 'Harry Potter',
+      id: 'pm-1',
+      category: 'Human Anatomy',
+      prompt: 'What is the longest and strongest bone in the human body?',
+      displayAnswer: 'Femur',
+      accepted: ['femur', 'thigh bone', 'thighbone'],
+    },
+    {
+      id: 'pm-2',
+      category: 'Human Anatomy',
+      prompt: 'Which chamber of the heart pumps oxygenated blood out through the aorta to the body?',
+      displayAnswer: 'Left ventricle',
+      accepted: ['left ventricle'],
+    },
+    {
+      id: 'pm-3',
+      category: 'Human Biology',
+      prompt: 'What is the largest organ of the human body?',
+      displayAnswer: 'Skin',
+      accepted: ['skin', 'the skin', 'epidermis'],
+    },
+    {
+      id: 'pm-4',
+      category: 'Human Anatomy',
+      prompt: 'Which cranial nerve (Cranial Nerve X) is the main parasympathetic highway between the brain and the gut?',
+      displayAnswer: 'Vagus nerve',
+      accepted: ['vagus', 'vagus nerve', 'the vagus nerve'],
+    },
+    {
+      id: 'pm-5',
+      category: 'Harry Potter Books',
       prompt: 'Which Gringotts vault number did Hagrid empty for Dumbledore in Book 1?',
       displayAnswer: '713',
       accepted: ['713', 'vault 713'],
     },
     {
-      id: 'hp-m2',
-      category: 'Harry Potter',
+      id: 'pm-6',
+      category: 'Harry Potter Books',
       prompt: 'What is the password to the prefects’ bathroom in Goblet of Fire?',
       displayAnswer: 'Pine fresh',
       accepted: ['pine fresh', 'pinefresh'],
-    },
-    {
-      id: 'hp-m3',
-      category: 'Harry Potter',
-      prompt: 'What unlocking charm opens locked doors at Hogwarts?',
-      displayAnswer: 'Alohomora',
-      accepted: ['alohomora', 'alohamora'],
-    },
-  ],
-  Ashley: [
-    {
-      id: 'hp-a1',
-      category: 'Harry Potter',
-      prompt: 'What magical creatures did Bulgaria bring as mascots to the Quidditch World Cup?',
-      displayAnswer: 'Veela',
-      accepted: ['veela', 'veelas'],
-    },
-    {
-      id: 'hp-a2',
-      category: 'Harry Potter',
-      prompt: 'Which five-letter word do the Ministry’s visitor-entrance keypad digits (62442) spell?',
-      displayAnswer: 'MAGIC',
-      accepted: ['magic', '62442'],
-    },
-    {
-      id: 'hp-a3',
-      category: 'Harry Potter',
-      prompt: 'What is the name of the tiny winged golden ball that ends a Quidditch match?',
-      displayAnswer: 'Golden Snitch',
-      accepted: ['snitch', 'golden snitch', 'the snitch', 'the golden snitch'],
-    },
-  ],
-  Caroline: [
-    {
-      id: 'hp-c1',
-      category: 'Harry Potter (Easy)',
-      prompt: 'What is the name of Harry Potter’s white snowy owl?',
-      displayAnswer: 'Hedwig',
-      accepted: ['hedwig', 'headwig'],
-    },
-    {
-      id: 'hp-c2',
-      category: 'Harry Potter (Easy)',
-      prompt: 'What shape is the famous scar on Harry Potter’s forehead?',
-      displayAnswer: 'Lightning bolt',
-      accepted: ['lightning', 'lightning bolt', 'bolt', 'a lightning bolt', 'lighting bolt'],
-    },
-    {
-      id: 'hp-c3',
-      category: 'Harry Potter (Easy)',
-      prompt: 'Which Hogwarts house is Harry Potter sorted into?',
-      displayAnswer: 'Gryffindor',
-      accepted: ['gryffindor', 'griffindor', 'gryfindor', 'griffendor'],
-    },
-  ],
-  Susanne: [
-    {
-      id: 'hp-s1',
-      category: 'Harry Potter (Easy)',
-      prompt: 'What is the name of the magical boarding school Harry Potter attends?',
-      displayAnswer: 'Hogwarts',
-      accepted: ['hogwarts', 'hogwarts school'],
-    },
-    {
-      id: 'hp-s2',
-      category: 'Harry Potter (Easy)',
-      prompt: 'Which train platform number does the Hogwarts Express leave from?',
-      displayAnswer: '9 3/4',
-      accepted: ['9 3/4', '9¾', '9.75', 'nine and three quarters', 'nine and three-quarters', '9 and 3/4', 'platform 9 3/4', '934'],
-    },
-    {
-      id: 'hp-s3',
-      category: 'Harry Potter (Easy)',
-      prompt: 'What is the last name of Harry’s red-haired best friend Ron?',
-      displayAnswer: 'Weasley',
-      accepted: ['weasley', 'wesley', 'weasly'],
     },
   ],
 };
@@ -280,7 +370,7 @@ function normalize(str) {
     .trim()
     .replace(/[$€£]/g, '')
     .replace(/['’".,!?;:()\-]/g, ' ')
-    .replace(/\b(the|a|an|it is|its|it s|is|answer|my answer)\b/g, ' ')
+    .replace(/\b(the|a|an|mr|mrs|ms|it is|its|it s|is|answer|my answer)\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -303,8 +393,6 @@ function levenshtein(a, b) {
 
 /**
  * Smart instant auto-verification for 15-second typed answers.
- * Forgives capitalization, punctuation, articles, symbols, and minor typos on words >= 5 chars,
- * while staying strict on numbers & short answers (like Yes/No or single letters).
  */
 export function verifyAnswer(rawInput, question) {
   if (!rawInput || !question) return false;
@@ -317,12 +405,10 @@ export function verifyAnswer(rawInput, question) {
     const normCand = normalize(candidate);
     if (rawLower === rawCand || normInput === normCand) return true;
 
-    // Compact alphanumeric comparison (helps "12:20" vs "1220" or "9 3/4" vs "93/4")
     const compactIn = normInput.replace(/\s+/g, '');
     const compactCand = normCand.replace(/\s+/g, '');
     if (compactIn && compactIn === compactCand) return true;
 
-    // Fuzzy typo forgiveness for alphabetic words of length >= 5 (never fuzzy-match pure numbers or Yes/No!)
     const isAlphaWord = /^[a-z ]+$/.test(normCand) && normCand.length >= 5;
     if (isAlphaWord && /^[a-z ]+$/.test(normInput)) {
       const maxDist = normCand.length >= 8 ? 2 : 1;
@@ -333,10 +419,10 @@ export function verifyAnswer(rawInput, question) {
 }
 
 /**
- * Builds a fresh, non-repeating 2-round question assignment (8 questions total)
- * matching Susanne's "Blended" choice:
- * - Round 1: Universal Quick-Logic for 3 players + 1 tailored HP surprise (or 2+2)
- * - Round 2: Balanced so every player gets mostly Universal Quick-Logic + at most 1 tailored HP question!
+ * Builds a fresh, non-repeating 2-round question assignment (with 3rd backup per player):
+ * - 'blended': 1 Universal Quick-Logic (no math for Caroline) + 1 Personalized Topic (random order)
+ * - 'logic': 3 Universal Quick-Logic (no math for Caroline)
+ * - 'personal': 3 Personalized Topic questions per player
  */
 export function buildSessionDeck(mode = 'blended') {
   const shuffle = (arr) => {
@@ -348,27 +434,32 @@ export function buildSessionDeck(mode = 'blended') {
     return a;
   };
 
-  const logicPool = shuffle(UNIVERSAL_LOGIC);
-  let logicIdx = 0;
-  const nextLogic = () => logicPool[logicIdx++ % logicPool.length];
+  const nonMathPool = shuffle(UNIVERSAL_LOGIC.filter((q) => !q.isMath));
+  const allLogicPool = shuffle(UNIVERSAL_LOGIC);
+  const usedIds = new Set();
+
+  const takeLogic = (allowMath) => {
+    const pool = allowMath ? allLogicPool : nonMathPool;
+    const found = pool.find((q) => !usedIds.has(q.id)) || pool[0];
+    usedIds.add(found.id);
+    return found;
+  };
 
   const deck = {};
-  // Blended: mostly universal quick-logic (~70%), plus tailored HP (~30%: 1 HP for Megan & Ashley, 1 extra-easy HP for either Caroline or Susanne in one round)
-  const easyHpLucky = Math.random() < 0.5 ? 'Caroline' : 'Susanne';
   for (const name of PLAYERS) {
-    const hpPool = shuffle(HP_QUESTIONS[name] || []);
+    const allowMath = name !== 'Caroline';
+    const persPool = shuffle(PERSONAL_QUESTIONS[name] || []);
+
     if (mode === 'logic') {
-      deck[name] = [nextLogic(), nextLogic(), nextLogic()];
-    } else if (mode === 'hp') {
-      deck[name] = [hpPool[0], hpPool[1], hpPool[2]];
+      deck[name] = [takeLogic(allowMath), takeLogic(allowMath), takeLogic(allowMath)];
+    } else if (mode === 'personal') {
+      deck[name] = [persPool[0], persPool[1], persPool[2]];
     } else {
-      const getsHp = name === 'Megan' || name === 'Ashley' || name === easyHpLucky;
-      if (getsHp) {
-        const pair = Math.random() < 0.5 ? [nextLogic(), hpPool[0]] : [hpPool[0], nextLogic()];
-        deck[name] = [pair[0], pair[1], nextLogic()];
-      } else {
-        deck[name] = [nextLogic(), nextLogic(), hpPool[0]];
-      }
+      const logicQ = takeLogic(allowMath);
+      const persQ = persPool[0];
+      const backupLogic = takeLogic(allowMath);
+      const pair = Math.random() < 0.5 ? [logicQ, persQ] : [persQ, logicQ];
+      deck[name] = [pair[0], pair[1], backupLogic];
     }
   }
   return deck;

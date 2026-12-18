@@ -3,7 +3,7 @@
  * Complete Host Show State Machine + Jackbox Sync + 3D Floating Vault + 2-Round White Elephant
  */
 import QRCode from 'qrcode';
-import { PLAYERS, buildSessionDeck, verifyAnswer, UNIVERSAL_LOGIC, HP_QUESTIONS } from './data/questions.js';
+import { PLAYERS, buildSessionDeck, verifyAnswer, UNIVERSAL_LOGIC, PERSONAL_QUESTIONS } from './data/questions.js';
 import { ROUND1_GIFTS, INITIAL_BOX_IDS, CUSTOMS_TIER_NAMES, CUSTOMS_TRACKS } from './data/gifts.js';
 import { RoomSync, generateRoomCredentials, buildJoinUrl } from './sync.js';
 import { initBackdrop, setBackdrop } from './snow.js';
@@ -486,9 +486,9 @@ export function bootHost() {
               <label class="prep-select-label">
                 Question Theme
                 <select id="prepTheme">
-                  <option value="blended" ${state.questionMode === 'blended' ? 'selected' : ''}>Blended (Recommended: Quick-Logic + Easy/Medium HP)</option>
-                  <option value="logic" ${state.questionMode === 'logic' ? 'selected' : ''}>Universal Quick-Logic Only (LSAT-lite)</option>
-                  <option value="hp" ${state.questionMode === 'hp' ? 'selected' : ''}>Harry Potter Mix (Extra-Easy for Susanne & Caroline)</option>
+                  <option value="blended" ${state.questionMode === 'blended' ? 'selected' : ''}>Blended (Recommended: Quick-Logic + Personal Topics)</option>
+                  <option value="logic" ${state.questionMode === 'logic' ? 'selected' : ''}>Universal Quick-Logic Only</option>
+                  <option value="personal" ${state.questionMode === 'personal' ? 'selected' : ''}>Personal Topics Only (P&amp;P · LOTR/HP · Anatomy · Gen Z)</option>
                 </select>
               </label>
               <div class="prep-row-btns">
@@ -595,9 +595,11 @@ export function bootHost() {
   function renderQuestionPreview() {
     return `
       <div class="q-preview-list">
-        <div><strong>Universal Quick-Logic (${UNIVERSAL_LOGIC.length}):</strong> ${UNIVERSAL_LOGIC.slice(0, 6).map((q) => `<em>${esc(q.prompt)}</em> → <b>${esc(q.displayAnswer)}</b>`).join(' · ')} …</div>
-        <div><strong>Megan / Ashley HP:</strong> ${HP_QUESTIONS.Megan.concat(HP_QUESTIONS.Ashley).map((q) => `<em>${esc(q.prompt)}</em> → <b>${esc(q.displayAnswer)}</b>`).join(' · ')}</div>
-        <div><strong>Caroline / Susanne Extra-Easy HP:</strong> ${HP_QUESTIONS.Caroline.concat(HP_QUESTIONS.Susanne).map((q) => `<em>${esc(q.prompt)}</em> → <b>${esc(q.displayAnswer)}</b>`).join(' · ')}</div>
+        <div><strong>Universal Quick-Logic (${UNIVERSAL_LOGIC.length}):</strong> Deduction, wordplay, patterns &amp; quick wit (no math for Caroline).</div>
+        <div><strong>Susanne (${PERSONAL_QUESTIONS.Susanne.length}):</strong> Pride &amp; Prejudice</div>
+        <div><strong>Caroline (${PERSONAL_QUESTIONS.Caroline.length}):</strong> Pride &amp; Prejudice · Gen Z</div>
+        <div><strong>Ashley (${PERSONAL_QUESTIONS.Ashley.length}):</strong> Harry Potter Books · Lord of the Rings Books · Pride &amp; Prejudice</div>
+        <div><strong>Megan (${PERSONAL_QUESTIONS.Megan.length}):</strong> Human Anatomy &amp; Biology · Harry Potter Books</div>
       </div>
     `;
   }

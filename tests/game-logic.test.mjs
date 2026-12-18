@@ -1,18 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PLAYERS, UNIVERSAL_LOGIC, HP_QUESTIONS, verifyAnswer, buildSessionDeck } from '../src/data/questions.js';
+import { PLAYERS, UNIVERSAL_LOGIC, PERSONAL_QUESTIONS, verifyAnswer, buildSessionDeck } from '../src/data/questions.js';
 import { ROUND1_GIFTS, INITIAL_BOX_IDS, CUSTOMS_TIER_NAMES, CUSTOMS_TRACKS } from '../src/data/gifts.js';
 import { CHEST_CODE, CHEST_CLUES } from '../src/chest.js';
 
 test('Every question accepts its own display answer and variants while rejecting wrong answers', () => {
   const all = [
     ...UNIVERSAL_LOGIC,
-    ...Object.values(HP_QUESTIONS).flat(),
+    ...Object.values(PERSONAL_QUESTIONS).flat(),
   ];
-  assert.ok(all.length >= 36, `Expected at least 36 questions, got ${all.length}`);
+  assert.ok(all.length >= 45, `Expected at least 45 questions, got ${all.length}`);
 
   for (const q of all) {
-    assert.ok(q.prompt.length > 10 && q.prompt.length <= 145, `Prompt length check failed for ${q.id}: ${q.prompt.length}`);
+    assert.ok(q.prompt.length > 10 && q.prompt.length <= 160, `Prompt length check failed for ${q.id}: ${q.prompt.length}`);
     assert.ok(verifyAnswer(q.displayAnswer, q), `Display answer failed for ${q.id}: ${q.displayAnswer}`);
     for (const acc of q.accepted) {
       assert.ok(verifyAnswer(acc, q), `Accepted variant "${acc}" failed for ${q.id}`);
@@ -22,37 +22,49 @@ test('Every question accepts its own display answer and variants while rejecting
   }
 });
 
-test('Smart fuzzy verifier handles typos, symbols, and strict short answers properly', () => {
-  const boxQ = UNIVERSAL_LOGIC.find((q) => q.id === 'u4'); // $5
-  assert.equal(verifyAnswer('$5', boxQ), true);
-  assert.equal(verifyAnswer('5', boxQ), true);
-  assert.equal(verifyAnswer('five dollars', boxQ), true);
-  assert.equal(verifyAnswer('10', boxQ), false);
-  assert.equal(verifyAnswer('$10', boxQ), false);
+test('Personalized pools match Susanne preferences (no HP for Susanne/Caroline, no math for Caroline)', () => {
+  for (const q of [...PERSONAL_QUESTIONS.Susanne, ...PERSONAL_QUESTIONS.Caroline]) {
+    assert.equal(q.category.toLowerCase().includes('harry potter'), false, `Unexpected HP question ${q.id}`);
+  }
+  for (let run = 0; run < 20; run++) {
+    for (const mode of ['blended', 'logic']) {
+      const deck = buildSessionDeck(mode);
+      for (const q of deck.Caroline) {
+        assert.equal(Boolean(q.isMath), false, `Math question ${q.id} leaked to Caroline in ${mode}`);
+      }
+    }
+  }
+});
 
-  const raceQ = UNIVERSAL_LOGIC.find((q) => q.id === 'u1'); // 2nd
-  assert.equal(verifyAnswer('second', raceQ), true);
-  assert.equal(verifyAnswer('2nd place', raceQ), true);
-  assert.equal(verifyAnswer('1st', raceQ), false);
+test('Smart fuzzy verifier handles typos, honorifics, symbols, and strict short answers', () => {
+  const pemberley = PERSONAL_QUESTIONS.Susanne.find((q) => q.id === 'ps-1');
+  assert.equal(verifyAnswer('Pemberley', pemberley), true);
+  assert.equal(verifyAnswer('pemberly', pemberley), true);
+  assert.equal(verifyAnswer('netherfield', pemberley), false);
 
-  const yesNoQ = UNIVERSAL_LOGIC.find((q) => q.id === 'u7'); // No
-  assert.equal(verifyAnswer('no', yesNoQ), true);
-  assert.equal(verifyAnswer('yes', yesNoQ), false);
+  const collins = PERSONAL_QUESTIONS.Caroline.find((q) => q.id === 'pc-2');
+  assert.equal(verifyAnswer('Mr. Collins', collins), true);
+  assert.equal(verifyAnswer('collins', collins), true);
+  assert.equal(verifyAnswer('darcy', collins), false);
 
-  const hedwigQ = HP_QUESTIONS.Caroline.find((q) => q.id === 'hp-c1'); // Hedwig
-  assert.equal(verifyAnswer('Hedwig', hedwigQ), true);
-  assert.equal(verifyAnswer('hedwg', hedwigQ), true); // 1-char typo forgiven!
-  assert.equal(verifyAnswer('dobby', hedwigQ), false);
+  const bombadil = PERSONAL_QUESTIONS.Ashley.find((q) => q.id === 'pa-4');
+  assert.equal(verifyAnswer('Tom Bombadil', bombadil), true);
+  assert.equal(verifyAnswer('bombadil', bombadil), true);
+  assert.equal(verifyAnswer('gandalf', bombadil), false);
 
-  const platformQ = HP_QUESTIONS.Susanne.find((q) => q.id === 'hp-s2'); // 9 3/4
-  assert.equal(verifyAnswer('9 3/4', platformQ), true);
-  assert.equal(verifyAnswer('9.75', platformQ), true);
-  assert.equal(verifyAnswer('nine and three quarters', platformQ), true);
-  assert.equal(verifyAnswer('10', platformQ), false);
+  const vagus = PERSONAL_QUESTIONS.Megan.find((q) => q.id === 'pm-4');
+  assert.equal(verifyAnswer('Vagus nerve', vagus), true);
+  assert.equal(verifyAnswer('vagus', vagus), true);
+  assert.equal(verifyAnswer('optic nerve', vagus), false);
+
+  const hatQ = UNIVERSAL_LOGIC.find((q) => q.id === 'u17');
+  assert.equal(verifyAnswer('$10', hatQ), true);
+  assert.equal(verifyAnswer('10', hatQ), true);
+  assert.equal(verifyAnswer('20', hatQ), false);
 });
 
 test('Session deck generates non-repeating assignments for all players in every mode', () => {
-  for (const mode of ['blended', 'logic', 'hp']) {
+  for (const mode of ['blended', 'logic', 'personal']) {
     const deck = buildSessionDeck(mode);
     const seenIds = new Set();
     for (const p of PLAYERS) {
