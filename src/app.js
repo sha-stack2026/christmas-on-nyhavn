@@ -14,7 +14,7 @@ import { downloadPostcard } from './postcard.js';
 
 const CHAPTERS = [
   { id: 'nyhavn', num: '01', label: 'Nyhavn' },
-  { id: 'chest', num: '02', label: 'Chest' },
+  { id: 'chest', num: '02', label: 'Support Elves' },
   { id: 'vault', num: '03', label: 'White Elephant' },
   { id: 'almond', num: '04', label: 'Almond' },
   { id: 'toast', num: '05', label: 'Toast' },

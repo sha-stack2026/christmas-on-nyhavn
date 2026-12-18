@@ -158,14 +158,14 @@ export function bootController({ code, key }) {
     } else if (st.chapter === 'chest' && !st.chestUnlocked) {
       bodyHtml = `
         <div class="ctrl-card">
-          <div class="eyebrow">ACT 02 · CAPTAIN’S CHEST</div>
-          <h2>Help Crack the 4-Digit Lock</h2>
-          <p class="ctrl-sub">Clues inspected so far: <strong>${st.cluesFoundCount || 0} of 4</strong>. Think you have the code? Send a suggestion to the cabin screen!</p>
+          <div class="eyebrow">ACT 02 · ELF HOSTAGE STANDOFF</div>
+          <h2>Heckle the Support Elves!</h2>
+          <p class="ctrl-sub">Digits cracked: <strong>${st.cluesFoundCount || 0} of 4</strong>. Send a 4-digit code suggestion—or bribe the elves with gløgg below!</p>
           <form id="chestGuessForm" class="ctrl-answer-form">
             <input id="chestGuessInput" type="tel" maxlength="4" pattern="[0-9]{4}" placeholder="4-digit code…" required />
             <button type="submit" class="btn btn-gold">Send Code Suggestion</button>
           </form>
-          ${renderReactionBar(['🔍', '🕯️', '🧭', '🥐'])}
+          ${renderReactionBar(['🍷', '🕯️', '👀', '😂', '😱'])}
         </div>
       `;
     } else if (st.chapter === 'almond' && !st.almondLifted) {

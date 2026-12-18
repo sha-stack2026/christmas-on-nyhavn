@@ -1,95 +1,134 @@
 /**
- * Act 2: The Captain's Christmas Chest — Cozy 4-Clue Nyhavn Escape Room
- * Code: 3 - 7 - 4 - 6
- *   1. Snowy Nyhavn Postcard: count ONLY the golden-yellow Danish townhouses -> 3
- *   2. Nyhavn Bageri Pastry Basket: 12 æbleskiver - 2 Captain - 1 seagull - 2 galley -> 7
- *   3. Interactive Brass Compass: N -> +90° CW -> +180° -> +90° CW = North (numeral 4) -> 4
- *   4. Danish Advent Candle (Kalenderlys): Dec 24 (Juleaften) - Dec 18 -> 6
+ * Act 2: The Emotional Julehygge Support Elves — Cabin Hostage Standoff
+ * Four deadpan-unhinged Danish nisser have padlocked the White Elephant Gift Vault.
+ * Outsmart all four to crack the 4-digit brass combination: 3 - 7 - 4 - 6.
  */
 import { playSfx } from './audio.js';
 
 export const CHEST_CODE = '3746';
 
 export const CHEST_CLUES = [
-  { id: 'postcard', slot: 1, title: 'Nyhavn Postcard', x: 24, y: 88, label: 'Postcard', digit: '3' },
-  { id: 'pastries', slot: 2, title: 'Danish Pastry Basket', x: 71, y: 69, label: 'Pastries', digit: '7' },
-  { id: 'compass', slot: 3, title: 'Brass Ship’s Compass', x: 34, y: 82, label: 'Compass', digit: '4' },
-  { id: 'candle', slot: 4, title: 'Advent Candle', x: 81, y: 61, label: 'Advent Candle', digit: '6' },
+  {
+    id: 'bjorn',
+    slot: 1,
+    name: 'Bjørn',
+    role: 'Chief Hygge Compliance Officer',
+    portrait: './assets/elves/bjorn.jpg',
+    hook: '“I lit 17 soy candles and I am STILL vibrating with rage.”',
+    monologue: '“Nobody touches a single luxury gift until you survive basic Scandinavian logic. Three crates sit below deck—one holds Digit One, and EXACTLY ONE of our sworn statements is true. I am calm. I AM CALM.”',
+    digit: '3',
+    roast: '“Wrong. Take three deep Nordic breaths and test each crate against all three statements.”',
+    surrender: '“Fine. Crate 3. Digit ONE is 3. I am booking a silent retreat in Jutland immediately.”',
+  },
+  {
+    id: 'sille',
+    slot: 2,
+    name: 'Sille',
+    role: 'VP of Unsolicited Advice & Gløgg',
+    portrait: './assets/elves/sille.jpg',
+    hook: '“Don’t make me donate your Rolex to my pilates instructor.”',
+    monologue: '“Darling, someone left powdered sugar all over the brass vault dial while stealing the Captain’s last æbleskive. Eliminate the innocent fools—the guilty suspect’s badge number is Digit Two.”',
+    digit: '7',
+    roast: '“Honey, no. Check the scarf, the hat color, AND the teacup. Try again before I cancel brunch.”',
+    surrender: '“Ugh, fine—Suspect #7! Digit TWO is 7. Honestly, I respect a thief who pairs cashmere with Royal Copenhagen.”',
+  },
+  {
+    id: 'torben',
+    slot: 3,
+    name: 'Torben',
+    role: 'Senior Maritime Conspiracy Theorist',
+    portrait: './assets/elves/torben.jpg',
+    hook: '“The Nyhavn seagulls aren’t birds—they’re Tax Authority drones!”',
+    monologue: '“Wake up! I scrambled Digit Three inside our military-grade harbor transmission table. Decode the final word GOLD before this boat crosses into Swedish waters!”',
+    digit: '4',
+    roast: '“NEGATIVE! Stop overthinking the seagulls and count what’s actually right in front of your eyes!”',
+    surrender: '“HOW DID YOU BREAK MY UNBREAKABLE CIPHER?! Fine—Digit THREE is 4. I’m shredding my corkboard.”',
+  },
+  {
+    id: 'freja',
+    slot: 4,
+    name: 'Freja',
+    role: 'Director of Aggressive Cozy',
+    portrait: './assets/elves/freja.jpg',
+    hook: '“Miss this and I play humpback whale sounds for the rest of the hour.”',
+    monologue: '“Every civilized Dane knows real Christmas is Christmas Eve (December 24th)—and do NOT ask me why Americans wait until the 25th or I will cry dramatically. Subtract today (December 18th) from Danish Christmas Eve to claim Digit Four!”',
+    digit: '6',
+    roast: '“Tragic. Literally insulting to Denmark. Count from December 18 to December 24 again!”',
+    surrender: '“BRAVO! Digit FOUR is 6! Glædelig Jul—now crack that brass chest before Bjørn cries into the gløgg!”',
+  },
 ];
 
 export function renderChestScene(container, state, callbacks) {
   const { foundClues, chestUnlocked, phoneGuesses } = state;
-  const foundCount = foundClues.size;
-
-  const hotspots = CHEST_CLUES.map((c) => {
-    const seen = foundClues.has(c.id);
-    return `
-      <button class="hotspot ${seen ? 'seen' : ''}" style="left:${c.x}%;top:${c.y}%" data-chest-clue="${c.id}">
-        <span class="hotspot-dot">${seen ? '✓' : c.slot}</span>
-        <span class="hotspot-label">${c.label}</span>
-      </button>
-    `;
-  }).join('');
-
-  const chestHotspot = `
-    <button class="hotspot hotspot-chest ${chestUnlocked ? 'unlocked' : ''}" style="left:50%;top:62%" data-chest-open="1">
-      <span class="hotspot-dot">${chestUnlocked ? '🔓' : '🔒'}</span>
-      <span class="hotspot-label">${chestUnlocked ? 'Chest Unlocked!' : 'Unlock Brass Chest'}</span>
-    </button>
-  `;
+  const solvedCount = foundClues.size;
 
   const guessBanner = phoneGuesses.length
-    ? `<div class="phone-guess-pill">📱 Phone suggestion: <strong>${escapeHtml(phoneGuesses[phoneGuesses.length - 1].player)}</strong> tried <code>${escapeHtml(phoneGuesses[phoneGuesses.length - 1].code)}</code></div>`
+    ? `<span class="phone-guess-inline">📱 ${escapeHtml(phoneGuesses[phoneGuesses.length - 1].player)} tried <code>${escapeHtml(phoneGuesses[phoneGuesses.length - 1].code)}</code></span>`
     : '';
 
   container.innerHTML = `
-    <div class="chest-stage">
-      <div class="hotspot-layer">
-        ${hotspots}
-        ${chestHotspot}
+    <section class="tribunal-stage">
+      <header class="tribunal-header glass">
+        <div class="eyebrow">ACT 02  ·  CABIN HOSTAGE STANDOFF</div>
+        <h2>The Emotional Julehygge Support Elves</h2>
+        <p>${chestUnlocked
+          ? 'All four elves have dramatically surrendered! The brass chest is wide open and the White Elephant Vault awaits.'
+          : 'Four unhinged Danish <em>nisser</em> have padlocked the White Elephant Gift Vault. Interrogate each elf to squeeze out their secret vault digit.'}</p>
+      </header>
+
+      <div class="elf-grid">
+        ${CHEST_CLUES.map((elf) => {
+          const solved = foundClues.has(elf.id);
+          return `
+            <article class="elf-card glass ${solved ? 'solved' : ''}" data-elf-id="${elf.id}">
+              <div class="elf-portrait-wrap">
+                <img src="${elf.portrait}" alt="${elf.name} — ${elf.role}" />
+                <span class="elf-digit-badge ${solved ? 'cracked' : ''}">
+                  ${solved ? `DIGIT 0${elf.slot} · ${elf.digit} ✓` : `DIGIT 0${elf.slot} · ?`}
+                </span>
+              </div>
+              <div class="elf-body">
+                <div class="elf-role">${elf.role}</div>
+                <h3>${elf.name}</h3>
+                <p class="elf-hook">${elf.hook}</p>
+                <span class="elf-cta">${solved ? 'Cracked · View Again' : 'Interrogate Elf →'}</span>
+              </div>
+            </article>
+          `;
+        }).join('')}
       </div>
 
-      <div class="clue-hud glass">
-        <div class="eyebrow">ACT 02 · COZY SLEUTHING</div>
-        <h3>The Captain’s Christmas Chest</h3>
-        <p>${chestUnlocked
-          ? 'The brass lock popped right open! The Master Key to the White Elephant Gift Vault is yours.'
-          : 'Inspect the four cozy clues on the cabin table together to crack the 4-digit brass combination.'}</p>
-        <div class="clue-checklist">
-          ${CHEST_CLUES.map((c) => `
-            <button class="clue-chip ${foundClues.has(c.id) ? 'found' : ''}" data-chest-clue="${c.id}">
-              <span>${foundClues.has(c.id) ? '✓' : c.slot}</span>
-              ${c.label}
-            </button>
-          `).join('')}
+      <footer class="tribunal-footer glass">
+        <div class="vault-code-preview">
+          <span class="eyebrow" style="margin:0">BRASS LOCK</span>
+          <div class="mini-tumblers">
+            ${CHEST_CLUES.map((elf) => `
+              <span class="mini-tumbler ${foundClues.has(elf.id) ? 'cracked' : ''}">${foundClues.has(elf.id) ? elf.digit : '?'}</span>
+            `).join('')}
+          </div>
+          ${guessBanner}
         </div>
-        ${guessBanner}
-        <div class="clue-hud-actions">
+        <div class="tribunal-actions">
           ${chestUnlocked
-            ? `<button class="btn btn-gold" data-action="enterVault">Unlock White Elephant Vault →</button>`
-            : `<button class="btn btn-gold" data-chest-open="1">Try Combination Lock (${foundCount}/4 clues)</button>`}
+            ? `<button class="btn btn-gold btn-lg" data-action="enterVault">Enter White Elephant Vault →</button>`
+            : `<button class="btn btn-gold btn-lg" data-chest-open="1">🔒 Dial Brass Lock (${solvedCount}/4 cracked)</button>`}
         </div>
-      </div>
-    </div>
+      </footer>
+    </section>
   `;
 
-  container.querySelectorAll('[data-chest-clue]').forEach((btn) => {
-    btn.onclick = () => {
-      const id = btn.dataset.chestClue;
+  container.querySelectorAll('[data-elf-id]').forEach((card) => {
+    card.onclick = () => {
       playSfx('click');
-      callbacks.onInspectClue(id);
-      openClueModal(id, callbacks);
+      const elf = CHEST_CLUES.find((e) => e.id === card.dataset.elfId);
+      if (elf) openElfModal(elf, state, callbacks);
     };
   });
 
   container.querySelectorAll('[data-chest-open]').forEach((btn) => {
     btn.onclick = () => {
       playSfx('dial');
-      if (state.chestUnlocked) {
-        callbacks.onEnterVault();
-      } else {
-        openLockModal(state, callbacks);
-      }
+      openLockModal(state, callbacks);
     };
   });
 
@@ -97,182 +136,173 @@ export function renderChestScene(container, state, callbacks) {
   if (enterBtn) enterBtn.onclick = () => callbacks.onEnterVault();
 }
 
-function openClueModal(clueId, callbacks) {
-  let title = '';
-  let eyebrow = '';
-  let visual = '';
-  let caption = '';
+function openElfModal(elf, state, callbacks) {
+  let solved = state.foundClues.has(elf.id);
+  let feedback = solved ? { ok: true, text: elf.surrender } : null;
 
-  if (clueId === 'postcard') {
-    eyebrow = 'CLUE 01  ·  FIRST DIGIT';
-    title = 'Postcard from Nyhavn Quay';
-    visual = `
-      <div class="clue-artifact postcard-art">
-        <svg viewBox="0 0 640 240" class="nyhavn-svg" role="img" aria-label="Six snowy Nyhavn townhouses along the canal">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0f253c"/><stop offset="100%" stop-color="#21466b"/>
-            </linearGradient>
-            <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0b1e30"/><stop offset="100%" stop-color="#07131f"/>
-            </linearGradient>
-          </defs>
-          <rect width="640" height="190" fill="url(#sky)"/>
-          <rect y="186" width="640" height="54" fill="url(#water)"/>
-          <!-- House 1: Golden Yellow (#1) -->
-          <polygon points="34,76 80,38 126,76" fill="#2c3e50"/>
-          <rect x="34" y="76" width="92" height="110" fill="#e5b13a"/>
-          <polyline points="34,76 80,38 126,76" fill="none" stroke="#f5f8fc" stroke-width="6"/>
-          <!-- House 2: Terracotta Red -->
-          <polygon points="130,66 178,28 226,66" fill="#2a2d36"/>
-          <rect x="130" y="66" width="96" height="120" fill="#a83b2e"/>
-          <polyline points="130,66 178,28 226,66" fill="none" stroke="#f5f8fc" stroke-width="6"/>
-          <!-- House 3: Golden Yellow (#2) -->
-          <polygon points="230,82 276,44 322,82" fill="#2c3e50"/>
-          <rect x="230" y="82" width="92" height="104" fill="#eab842"/>
-          <polyline points="230,82 276,44 322,82" fill="none" stroke="#f5f8fc" stroke-width="6"/>
-          <!-- House 4: Copenhagen Blue -->
-          <polygon points="326,62 374,24 422,62" fill="#243140"/>
-          <rect x="326" y="62" width="96" height="124" fill="#3b6b8c"/>
-          <polyline points="326,62 374,24 422,62" fill="none" stroke="#f5f8fc" stroke-width="6"/>
-          <!-- House 5: Slate Charcoal -->
-          <polygon points="426,78 472,42 518,78" fill="#1e242c"/>
-          <rect x="426" y="78" width="92" height="108" fill="#4e5964"/>
-          <polyline points="426,78 472,42 518,78" fill="none" stroke="#f5f8fc" stroke-width="6"/>
-          <!-- House 6: Golden Yellow (#3) -->
-          <polygon points="522,70 568,34 614,70" fill="#2c3e50"/>
-          <rect x="522" y="70" width="92" height="116" fill="#e5b13a"/>
-          <polyline points="522,70 568,34 614,70" fill="none" stroke="#f5f8fc" stroke-width="6"/>
-          <!-- Warm glowing windows on all 6 houses -->
-          ${[50,86,146,184,246,282,342,380,442,478,538,574].map((wx) => `
-            <rect x="${wx}" y="96" width="22" height="28" rx="2" fill="#ffe194"/>
-            <rect x="${wx}" y="138" width="22" height="28" rx="2" fill="#ffd473"/>
-          `).join('')}
-          <!-- Snow quay line -->
-          <rect x="0" y="182" width="640" height="8" fill="#e8f1f8"/>
-        </svg>
-      </div>
-    `;
-    caption = `<em>“For the first dial, look closely along Nyhavn quay: count <strong>ONLY the warm golden-yellow houses</strong> glowing beside the canal.”</em>`;
-  } else if (clueId === 'pastries') {
-    eyebrow = 'CLUE 02  ·  SECOND DIGIT';
-    title = 'Nyhavn Bageri Receipt';
-    visual = `
-      <div class="clue-artifact paper-receipt">
-        <div class="receipt-head">NYHAVN BAGERI · COPENHAGEN</div>
-        <div class="receipt-item"><span>1 Dozen Warm Æbleskiver</span><strong>12</strong></div>
-        <hr/>
-        <p class="receipt-handwriting">
-          “Picked up a dozen fresh æbleskiver for the four of us!<br/>
-          The Captain snuck <strong>2</strong> on the pier,<br/>
-          a very bold Copenhagen seagull stole <strong>1</strong>,<br/>
-          and I hid <strong>2</strong> in the galley for tomorrow.<br/>
-          <strong>How many are left in the basket right now?</strong>”
-        </p>
-      </div>
-    `;
-    caption = 'The leftover count on the plate is the <strong>second digit</strong> of the brass lock.';
-  } else if (clueId === 'compass') {
-    eyebrow = 'CLUE 03  ·  THIRD DIGIT';
-    title = 'The Captain’s Brass Compass';
-    visual = `
-      <div class="clue-artifact compass-box">
-        <div class="compass-dial" id="compassDial" data-angle="0">
-          <div class="compass-ring">
-            <span class="c-dir c-n">N <b>4</b></span>
-            <span class="c-dir c-e">E <b>9</b></span>
-            <span class="c-dir c-s">S <b>2</b></span>
-            <span class="c-dir c-w">W <b>8</b></span>
-            <div class="compass-needle" id="compassNeedle"></div>
-            <div class="compass-hub"></div>
+  const renderChallenge = () => {
+    if (elf.id === 'bjorn') {
+      return `
+        <div class="elf-puzzle-box">
+          <div class="puzzle-label">SWORN STATEMENTS — EXACTLY ONE IS TRUE</div>
+          <ul class="sworn-list">
+            <li><strong>Bjørn:</strong> “It is <em>NOT</em> in Crate 1.”</li>
+            <li><strong>Sille:</strong> “It <em>IS</em> in Crate 1.”</li>
+            <li><strong>Torben:</strong> “It is <em>NOT</em> in Crate 3.”</li>
+          </ul>
+          <div class="choice-row">
+            <button class="choice-btn" data-elf-answer="1">Crate 1</button>
+            <button class="choice-btn" data-elf-answer="2">Crate 2</button>
+            <button class="choice-btn" data-elf-answer="3">Crate 3</button>
           </div>
         </div>
-        <div class="compass-controls">
-          <button class="btn btn-minor" id="turn90">Turn 90° Clockwise ↻</button>
-          <button class="btn btn-minor" id="turn180">Turn 180° Around ⇄</button>
-          <button class="btn btn-minor" id="resetCompass">Reset to North</button>
-        </div>
-      </div>
-    `;
-    caption = `<em>“Start pointing <strong>North</strong>. Turn <strong>90° clockwise</strong>, then <strong>180° around</strong>, then <strong>90° clockwise</strong> one final time. Read the golden numeral under the red tip of the needle!”</em>`;
-  } else if (clueId === 'candle') {
-    eyebrow = 'CLUE 04  ·  FOURTH DIGIT';
-    title = 'Danish Calendar Candle (Kalenderlys)';
-    visual = `
-      <div class="clue-artifact candle-card">
-        <div class="candle-graphic">
-          <div class="candle-flame"></div>
-          <div class="candle-body">
-            <div class="candle-mark current">DEC 18 ← TONIGHT</div>
-            <div class="candle-mark">19</div>
-            <div class="candle-mark">20</div>
-            <div class="candle-mark">21</div>
-            <div class="candle-mark">22</div>
-            <div class="candle-mark">23</div>
-            <div class="candle-mark eve">DEC 24 · JULEAFTEN ★</div>
+      `;
+    }
+    if (elf.id === 'sille') {
+      return `
+        <div class="elf-puzzle-box">
+          <div class="puzzle-label">POWDERED-SUGAR EVIDENCE</div>
+          <div class="evidence-pills">
+            <span>✓ Wearing a scarf</span>
+            <span>✕ NOT a red hat</span>
+            <span>✓ Holding a teacup</span>
+          </div>
+          <div class="suspect-grid">
+            <button class="suspect-btn" data-elf-answer="2">
+              <b>#2 · Entitled Seagull</b>
+              <small>No scarf · No hat · Croissant</small>
+            </button>
+            <button class="suspect-btn" data-elf-answer="5">
+              <b>#5 · Wired Pastry Chef</b>
+              <small>Wool scarf · Red hat · Whisk</small>
+            </button>
+            <button class="suspect-btn" data-elf-answer="7">
+              <b>#7 · Polite Chimney Sweep</b>
+              <small>Cashmere scarf · Green cap · Teacup</small>
+            </button>
+            <button class="suspect-btn" data-elf-answer="9">
+              <b>#9 · Lost Influencer</b>
+              <small>Plaid scarf · Red beanie · Ring light</small>
+            </button>
           </div>
         </div>
-        <div class="candle-note">
-          <strong>A Danish Tradition</strong>
-          <p>In Denmark, we light the <em>kalenderlys</em> every December evening as it burns toward Christmas Eve on <strong>December 24th</strong>.</p>
-          <p>Tonight is <strong>December 18th</strong>. How many days remain until Christmas Eve?</p>
+      `;
+    }
+    if (elf.id === 'torben') {
+      return `
+        <div class="elf-puzzle-box">
+          <div class="puzzle-label">INTERCEPTED NYHAVN CIPHER TABLE</div>
+          <div class="cipher-table">
+            <div><code>FERRY</code><span>→ 5</span></div>
+            <div><code>COPENHAGEN</code><span>→ 10</span></div>
+            <div><code>GLØGG</code><span>→ 5</span></div>
+            <div><code>JUL</code><span>→ 3</span></div>
+            <div class="cipher-target"><code>GOLD</code><span>→ ?</span></div>
+          </div>
+          <div class="choice-row">
+            <button class="choice-btn" data-elf-answer="2">2</button>
+            <button class="choice-btn" data-elf-answer="4">4</button>
+            <button class="choice-btn" data-elf-answer="6">6</button>
+            <button class="choice-btn" data-elf-answer="8">8</button>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="elf-puzzle-box">
+        <div class="puzzle-label">DANISH JULEAFTEN TRIBUNAL</div>
+        <div class="juleaften-equation">
+          <span>DEC 24 <em>(Juleaften)</em></span>
+          <b>−</b>
+          <span>DEC 18 <em>(Tonight)</em></span>
+          <b>=</b>
+          <span class="eq-q">?</span>
+        </div>
+        <div class="choice-row">
+          <button class="choice-btn" data-elf-answer="5">5</button>
+          <button class="choice-btn" data-elf-answer="6">6</button>
+          <button class="choice-btn" data-elf-answer="7">7</button>
+          <button class="choice-btn" data-elf-answer="12">12</button>
         </div>
       </div>
     `;
-    caption = 'That number of days is the <strong>fourth and final digit</strong> of the brass lock.';
-  }
+  };
 
-  callbacks.openModal(`
-    <div class="modal-card clue-modal">
-      <div class="eyebrow">${eyebrow}</div>
-      <h2>${title}</h2>
-      ${visual}
-      <p class="clue-caption">${caption}</p>
-      <div class="modal-actions">
-        <button class="btn btn-gold" data-close-modal="1">Got it — Back to Cabin</button>
+  const paint = () => {
+    callbacks.openModal(`
+      <div class="modal-card elf-modal">
+        <div class="elf-modal-grid">
+          <div class="elf-modal-left">
+            <img src="${elf.portrait}" alt="${elf.name}" class="elf-modal-portrait" />
+            <div class="eyebrow">DIGIT 0${elf.slot}  ·  ${elf.role}</div>
+            <h2>${elf.name}</h2>
+            <p class="elf-monologue">${elf.monologue}</p>
+          </div>
+
+          <div class="elf-modal-right">
+            ${renderChallenge()}
+            ${feedback ? `
+              <div class="elf-feedback ${feedback.ok ? 'ok' : 'bad'}">
+                <strong>${feedback.ok ? `✓ DIGIT 0${elf.slot} CRACKED: ${elf.digit}` : '✕ ELF REJECTED THAT!'}</strong>
+                <p>${feedback.text}</p>
+              </div>
+            ` : ''}
+            <div class="modal-actions" style="margin-top:16px">
+              <button class="btn ${solved ? 'btn-gold' : 'btn-minor'}" data-close-modal="1">
+                ${solved ? 'Take Digit Back to Chest →' : 'Back to Cabin'}
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  `);
+    `);
 
-  // Wire up interactive compass if present
-  if (clueId === 'compass') {
-    let angle = 0;
-    const needle = document.getElementById('compassNeedle');
-    const update = (delta, reset = false) => {
-      playSfx('dial');
-      angle = reset ? 0 : angle + delta;
-      if (needle) needle.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
-    };
-    document.getElementById('turn90')?.addEventListener('click', () => update(90));
-    document.getElementById('turn180')?.addEventListener('click', () => update(180));
-    document.getElementById('resetCompass')?.addEventListener('click', () => update(0, true));
-  }
+    document.querySelectorAll('[data-elf-answer]').forEach((btn) => {
+      btn.onclick = () => {
+        const pick = btn.dataset.elfAnswer;
+        if (pick === elf.digit) {
+          solved = true;
+          feedback = { ok: true, text: elf.surrender };
+          playSfx('verified');
+          callbacks.onInspectClue(elf.id);
+          paint();
+        } else {
+          feedback = { ok: false, text: elf.roast };
+          playSfx('stamp');
+          paint();
+        }
+      };
+    });
+  };
+
+  paint();
 }
 
 export function openLockModal(state, callbacks) {
-  const digits = [0, 0, 0, 0];
+  // Pre-fill any digits the crew already cracked from the elves for zero tedium, or let them dial!
+  const digits = CHEST_CLUES.map((e) => (state.foundClues.has(e.id) ? Number(e.digit) : 0));
   let errorMsg = '';
 
   const renderDialHtml = () => `
     <div class="modal-card lock-modal">
       <div class="eyebrow">CAPTAIN'S COMBINATION LOCK</div>
-      <h2>Crack the Christmas Chest</h2>
-      <p class="modal-sub">Dial the 4 clues in order: Postcard · Pastries · Compass · Calendar Candle.</p>
+      <h2>Crack the Brass Vault Chest</h2>
+      <p class="modal-sub">Dial the 4 digits surrendered by Bjørn, Sille, Torben, and Freja.</p>
       <div class="brass-dials">
         ${digits.map((d, i) => `
           <div class="dial-col">
             <button class="dial-step" data-dial-up="${i}" aria-label="Increase digit ${i + 1}">▲</button>
             <div class="dial-window">${d}</div>
             <button class="dial-step" data-dial-down="${i}" aria-label="Decrease digit ${i + 1}">▼</button>
-            <span class="dial-tag">0${i + 1}</span>
+            <span class="dial-tag">${CHEST_CLUES[i].name}</span>
           </div>
         `).join('')}
       </div>
-      ${errorMsg ? `<div class="lock-error">${errorMsg}</div>` : '<div class="lock-hint">Tip: You can also type the 4 numbers on your keyboard.</div>'}
+      ${errorMsg ? `<div class="lock-error">${errorMsg}</div>` : '<div class="lock-hint">Tip: You can also type the 4 numbers directly on your keyboard.</div>'}
       <div class="modal-actions">
-        <button class="btn btn-minor" data-close-modal="1">Back to Clues</button>
-        <button class="btn btn-minor" id="lockHintBtn">Gentle Hint</button>
-        <button class="btn btn-gold" id="tryUnlockBtn">Try Brass Latch →</button>
+        <button class="btn btn-minor" data-close-modal="1">Back to Elves</button>
+        <button class="btn btn-minor" id="lockHintBtn">Emergency Elf Hint</button>
+        <button class="btn btn-gold" id="tryUnlockBtn">Pop the Brass Latch →</button>
       </div>
     </div>
   `;
@@ -298,7 +328,7 @@ export function openLockModal(state, callbacks) {
       };
     });
     document.getElementById('lockHintBtn')?.addEventListener('click', () => {
-      errorMsg = 'Yellow Nyhavn houses (3) · Æbleskiver left (7) · Compass pointing North (4) · Days to Dec 24 (6).';
+      errorMsg = 'Bjørn (Crate 3) · Sille (Suspect #7) · Torben (GOLD = 4) · Freja (24 − 18 = 6).';
       paint();
     });
     document.getElementById('tryUnlockBtn')?.addEventListener('click', tryCode);
@@ -331,11 +361,11 @@ export function openLockModal(state, callbacks) {
       callbacks.openModal(`
         <div class="modal-card unlock-celebration">
           <div class="key-badge">🗝️</div>
-          <div class="eyebrow">3 · 7 · 4 · 6  —  UNLOCKED!</div>
-          <h2>The Brass Chest Swings Open!</h2>
-          <p>Inside, wrapped in red velvet, rests the gleaming <strong>Master Brass Key to Deck B — The White Elephant Gift Vault</strong>.</p>
-          <div class="modal-actions">
-            <button class="btn btn-gold btn-lg" id="descendVaultBtn">Enter the White Elephant Vault →</button>
+          <div class="eyebrow">3 · 7 · 4 · 6  —  THE ELVES SURRENDER!</div>
+          <h2>The Brass Chest Bursts Open!</h2>
+          <p>Bjørn is sobbing happily into his gløgg, Torben burned his conspiracy board, and inside rests the gleaming <strong>Master Brass Key to Deck B — The White Elephant Gift Vault</strong>!</p>
+          <div class="modal-actions" style="justify-content:center">
+            <button class="btn btn-gold btn-lg" id="descendVaultBtn">Descend to the White Elephant Vault →</button>
           </div>
         </div>
       `);
@@ -345,7 +375,7 @@ export function openLockModal(state, callbacks) {
       });
     } else {
       playSfx('stamp');
-      errorMsg = `“${entered}” didn’t budge the latch — double-check the four cabin clues!`;
+      errorMsg = `“${entered}” didn’t budge! Bjørn looks smugly disappointed—check the elves’ digits!`;
       paint();
     }
   };

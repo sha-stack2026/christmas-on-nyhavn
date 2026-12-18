@@ -24,13 +24,13 @@
 - Everyone scans the QR code on screen (or clicks the Join Link you pasted in Meet chat) and taps their name. Watch their badges turn green (`✓`).
 - Click **Step Aboard the Harbor Boat →**.
 
-### Act 02 · The Captain's Christmas Chest (~7–10 min)
-- Inspect the **4 glowing clues** on the cabin table together (no pre-call homework needed!):
-  1. **Nyhavn Postcard** → Count ONLY the golden-yellow townhouses → **`3`**
-  2. **Danish Pastry Basket** → 12 æbleskiver − 2 Captain − 1 seagull − 2 hidden in galley → **`7`**
-  3. **Brass Ship's Compass** → Click Rotate: North → 90° CW → 180° → 90° CW → back to North → **`4`**
-  4. **Danish Advent Candle (*Kalenderlys*)** → Dec 24 (*Juleaften*) minus Dec 18 → **`6`**
-- Click **Unlock Brass Chest**, dial **`3 - 7 - 4 - 6`**, and descend to the **White Elephant Vault**!
+### Act 02 · The Emotional Julehygge Support Elves (~7–10 min)
+- Four deadpan-unhinged Danish *nisser* have padlocked the White Elephant Gift Vault! Click each elf's card to interrogate them together:
+  1. **Bjørn** *(Chief Hygge Compliance Officer)* → 3-statement sworn lie-detector → **`Crate 3`** (**`3`**)
+  2. **Sille** *(VP of Unsolicited Advice & Gløgg)* → 4-suspect powdered-sugar elimination → **`#7 Polite Chimney Sweep`** (**`7`**)
+  3. **Torben** *(Senior Maritime Conspiracy Theorist)* → intercepted Nyhavn word-length cipher (`GOLD`) → **`4`**
+  4. **Freja** *(Director of Aggressive Cozy)* → Danish *Juleaften* Dec 24 − Dec 18 → **`6`**
+- Cracking each elf automatically stamps their golden digit onto the lock bar (`3 - 7 - 4 - 6`). Click **Dial Brass Lock** and pop the latch to descend into the **White Elephant Vault**!
 
 ### Act 03 · The Reimagined 2-Round White Elephant (~20–25 min)
 1. **Grand Opening:** Each player picks a wrapped parcel and unwraps a floating, 360°-rotatable 3D gift:
